@@ -37,7 +37,7 @@ metadata = pd.read_csv(path_to_data + 'metadata.csv', index_col='sample id') # a
 read_counts_by_cell_line = pd.read_csv(path_to_data + 'cell-line_read_counts.csv', index_col='clID')
 cell_counts_by_cell_line = pd.read_csv(path_to_data + 'cell-line_cell_counts.csv', index_col='clID')
 path_to_reads = path_to_data + 'bc-counts-cleaned/' # clustered barcodes, contaminating barcodes removed
-path_to_raw_reads = path_to_data + 'raw-reads/' # extracted barcodes, not clustered (needed for two fig3 SI panels only)
+path_to_raw_reads = path_to_data + 'bc-counts-unclustered/' # barcodes before clustering, contaminating barcodes removed by exact match (needed for two fig3 SI panels only)
 path_to_bootstraps = path_to_data + 'bootstraps/' # see bootstrapping.ipynb
 
 # where to save plots
@@ -145,7 +145,8 @@ def convert_barcode_reads_to_cell_counts(merged_sample_ids,
                                          path_to_data=path_to_reads,
                                          read_counts=read_counts_by_cell_line,
                                          metadata=metadata,
-                                         return_reads=False):
+                                         return_reads=False,
+                                         file_suffix='_clIDs_rBC_cluster_counts_cleaned.txt'):
     """
     Converts barcode reads to estimated cell counts
     based on spiked in cell line read count.
@@ -158,6 +159,7 @@ def convert_barcode_reads_to_cell_counts(merged_sample_ids,
         read_counts (pandas.DataFrame): A precomputed table with read counts, optional (read_counts_by_cell_line.csv by default).
         metadata (pandas.DataFrame): A table containing experimental details, including initial cell numbers, optional (metadata.csv by default).
         return_reads (bool): Whether to also return raw read counts.
+        file_suffix (str): The end of read count file names, optional (cleaned clustered counts by default).
 
     Returns:
         tumor_sizes (pandas.DataFrame): A table with 'mouse', 'clID', 'barcode', 'size' (in cells) columns.
@@ -174,7 +176,7 @@ def convert_barcode_reads_to_cell_counts(merged_sample_ids,
         sub_samples = sample.split(':')
 
         for sub_sample in sub_samples:
-            file_path = os.path.join(path_to_data, f'{sub_sample}_clIDs_rBC_cluster_counts_cleaned.txt')
+            file_path = os.path.join(path_to_data, f'{sub_sample}{file_suffix}')
             if not os.path.exists(file_path):
                 print(f'File {file_path} not found.')
                 continue
