@@ -310,9 +310,6 @@ def get_burden_and_n(merged_sample_ids,
     mouse__clID__n0 = {s: {clID: clID__frac_0[clID] * mouse__n_0[s] for clID in cell_line_ids_no_spikein} for s in merged_sample_ids} # number of cells injected per mouse, per cell line
     
     #clID__n_0 = {clID: np.mean([read_counts[s][clID] / sum(read_counts[s][1:]) for s in pre_injection_samples.index]) * np.mean([np.mean([metadata.loc[x]['initial number of cells'] for x in s.split(':')]) for s in merged_sample_ids]) for clID in cell_line_ids_no_spikein} # avg. frac. in pre-inj. pool * avg. number of cells injected via that injection type (should be the same across samples)
-    # sic! note that currently it is not normalizing by initial number of cells injected in cases where numbers differ across a cohort;
-    # in practice, this is only the case for 2d lung samples in exp. 2 – SO BE EXTRA CAREFUL w/ those samples if you are looking at them 
-    # (we ended up not making any final figures so I never fixed this)
 
     # gather tumors for each sample + precompute mouse weights
     # just aggregarind all tumor sizes, without the size cutoff
@@ -336,9 +333,6 @@ def get_burden_and_n(merged_sample_ids,
 # let's define one bootstrap function for everything! will bootstrap mice, tumors, weight samples by number of tumors above a certain size
 # return: bootstrap distributions for per-cell-line normalized burden relative to average across all cell lines and number of tumors
 
-# sic! note that currently it is not normalizing by initial number of cells injected in cases where numbers differ across a cohort;
-# in practice, this is only the case for 2d lung samples in exp. 2 – SO BE EXTRA CAREFUL w/ those samples if you are looking at them 
-# (we ended up not making any final figures so I never fixed this)
 def bootstrap_burden_n_sizes(merged_sample_ids,
                              cell_line_ids=clIDs,
                              B_mice=100,
@@ -357,7 +351,7 @@ def bootstrap_burden_n_sizes(merged_sample_ids,
         merged_sample_ids (list): Samples to include in the analysis;
                                   merged samples need to be colon-separated.
         cell_line_ids (list): Four-nucleotide cell line IDs, optional. Will use all cell lines except for spike-in.
-        B_mice (int): Number of bootstrap resampling iterations for mice, optional (default=1000).
+        B_mice (int): Number of bootstrap resampling iterations for mice, optional (default=100).
         B_tumors (int): Number of bootstrap resampling iterations for tumors, optional (default=1000).
         min_tumor_size (int): Minimum tumor size, cells, optional (default=100).
         weighted (bool): Whether to weight bootstrap inerations by the total number tumors larger than 100 cells
