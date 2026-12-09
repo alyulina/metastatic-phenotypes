@@ -44,7 +44,7 @@ Clustered counts still include barcodes that are not tumors of the sampled mouse
 
 The latter shows that the experiment 1 spike-in stock probably contained other cell lines. As a result, only 29,600 of the 50,000 cells added were `GATC`, so cell numbers are scaled accordingly.
 
-The tests above also identify cell line 7160c2 as a likely contaminant in experiment 1 (added during library preparation), so it is removed from all _in vivo_ samples of that experiment.
+The tests above also identify cell line 7160c2 as a likely contaminant in experiment 1 (added during library preparation). Its barcodes in experiment 1 _in vivo_ samples are removed unless they are also found in the pre-injection pools or in experiment 2. Note that this is likely removing some real barcodes, as some pool-absent barcodes are expected to be seen.
 
 Pairs in which the source is from experiment 2 and the recipient from experiment 1 are tested as a negative control (experiment 2 was processed later); none passes. The thresholds were chosen so that the results agree with pairwise frequency plots inspected by eye, and each was varied in a sensitivity analysis.
 

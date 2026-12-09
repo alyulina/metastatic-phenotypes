@@ -55,9 +55,8 @@ clIDs_rep = [['AAGG', 'ACGA'], ['AGTC', 'CTTC'], ['ATCG', 'CACT'], ['CAGA', 'GCA
 
 # spike-in (GATC) cells per sample: the exp. 1 stock also carried cells of other lines (0.69x the GATC reads), counted in the 50,000
 exp__spike_cells = {'1': 50000 / (1 + 0.69), '2': 50000}
-# cell lines left out of one experiment: 7160c2 contaminated exp. 1 libraries (removed from exp. 1 in vivo samples, see read-processing)
-# (it was injected, so it stays in the pre-injection fractions; it is only left out of burden, number and sizes)
-exp__excluded_clIDs = {'1': ['AAGG']}
+# cell lines left out of one experiment (none; mt4-2D is left out of all, see above; 7160c2's contaminating barcodes in exp. 1 are removed in read-processing instead)
+exp__excluded_clIDs = {}
 
 # colors
 cmap = matplotlib.colors.LinearSegmentedColormap.from_list('custom_cmap', ['#c13e2e', '#e86b5a', '#f9a28d', '#e9e0c8', '#a3c3c3', '#5e9faf', '#00768d'][::-1])
@@ -66,8 +65,8 @@ colors = matplotlib.cm.ScalarMappable(norm=matplotlib.colors.TwoSlopeNorm(vmin=-
 def map_colors(clID__value):
     return {clID: colors.to_rgba(np.log10(value)) for clID, value in clID__value.items()}
 
-# colors based on 3w F1 lung expansion from experiment one (cleaned counts; 7160c2 has no exp. 1 burden, so it is grey)
-clID__color_in_vivo_exp1 = {'AAGG': (0.5019607843137255, 0.5019607843137255, 0.5019607843137255, 1.0), # grey (#808080): no exp. 1 burden
+# colors based on 3w F1 lung expansion from experiment one (cleaned counts)
+clID__color_in_vivo_exp1 = {'AAGG': (0.5118800461361015, 0.6982698961937716, 0.7277970011534025, 1.0),
                             'ACAC': (0.5309803921568628, 0.7082352941176471, 0.7333333333333333, 1.0),
                             'ACCT': (0.7568627450980392, 0.24313725490196078, 0.1803921568627451, 1.0),
                             'ACGA': (0.6328489042675893, 0.7613840830449826, 0.7628604382929642, 1.0),

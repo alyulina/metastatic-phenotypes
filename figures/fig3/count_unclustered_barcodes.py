@@ -26,7 +26,6 @@ os.makedirs(path_out, exist_ok=True)
 samples = [f'SK1_{i}' for i in list(range(25, 45)) + [61, 62, 63] + list(range(88, 94))]
 
 flagged_bc = pd.read_csv(path_to_data + 'flagged_barcodes.tsv', sep='\t')
-excluded_clIDs = ['AAGG'] # 7160c2 is left out of exp. one entirely, as in the cleaned counts
 
 for sample in samples:
     flagged_here = set(flagged_bc.loc[flagged_bc['sample'] == sample, 'clID'] + '_' + flagged_bc.loc[flagged_bc['sample'] == sample, 'barcode'])
@@ -41,7 +40,7 @@ for sample in samples:
     n_reads, n_removed = sum(clID_barcode__reads.values()), 0
     with open(path_out + f'{sample}_clIDs_rBC_unclustered_counts_cleaned.txt', 'w') as out:
         for clID_barcode, reads in sorted(clID_barcode__reads.items(), key=lambda x: -x[1]):
-            if clID_barcode in flagged_here or clID_barcode.split('_')[0] in excluded_clIDs:
+            if clID_barcode in flagged_here:
                 n_removed += reads
                 continue
             out.write(f'{clID_barcode}\t{reads}\n')
